@@ -1,0 +1,337 @@
+<!--TP#Final — Sitio web de la Aventura Gráfica Interactiva [Etapa 3]
+Programación para medios interactivos orientada a las tecnologías web
+Weber; Grecia - 119170/0 -->
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aventura Gráfica — El Juicio de las Almas</title>
+
+  <link rel="icon" type="image/png" href="img/icono.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent: #d4af37; /* Dorado Antiguo */
+      --accent-bright: #ffd700; /* Dorado Brillante */
+      --accent-glow: rgba(212, 175, 55, 0.6);
+      --bg-darkest: #000000;
+      --text: #f0f0f0;
+    }
+    
+    /* TIPOGRAFÍA */
+    h1, h2, h3, h4, h5, .navbar-brand, .accent-btn, .carousel-caption h5, .lead {
+      font-family: 'Cinzel', serif;
+    }
+
+    h1, h2, h3, .accent-btn, .carousel-caption h5 { font-weight: 700; letter-spacing: 1px; }
+    .navbar-brand, .lead, h4 { font-weight: 400; letter-spacing: 1px; }
+
+    body{
+      font-family: 'Lato', sans-serif;
+      background: var(--bg-darkest);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1;
+      background-image: radial-gradient(circle at center, #1a1a1a 0%, #000000 80%);
+    }
+
+    /* CAJAS DE VIDRIO (Redondeadas y elegantes) */
+    .glass-box {
+      background: rgba(15, 15, 15, 0.85); /* Un poco más opaco para leer mejor */
+      backdrop-filter: blur(12px); 
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 25px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      transition: all 0.4s ease;
+    }
+    .glass-box:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 25px var(--accent-glow);
+      transform: translateY(-3px);
+    }
+
+    /* NAVEGACIÓN */
+    nav.navbar{
+      background: rgba(0,0,0,0.95); 
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 0.8rem 0; /* Menos aire arriba */
+    }
+    .navbar-brand { font-size: 1.5rem; color: var(--accent) !important; }
+    .nav-link { color: #bbb !important; transition: color 0.3s; font-size: 0.9rem; text-transform: uppercase;}
+    .nav-link:hover { color: var(--accent-bright) !important; text-shadow: 0 0 8px var(--accent-glow);}
+
+    /* PORTADA */
+    .hero{
+      min-height: 85vh;
+      display:flex; align-items:center; padding-top: 2rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .hero-img {
+        width: 100%; max-width: 500px; height: auto;
+        filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+        animation: floatImg 5s ease-in-out infinite alternate;
+    }
+    @keyframes floatImg { 0% { transform: translateY(0px) scale(1); } 100% { transform: translateY(-20px) scale(1.02); } }
+
+    .display-3 { font-size: 3rem; }
+    @media(min-width: 992px) { .display-3 { font-size: 4rem; } }
+
+    /* --- BOTONES RELLENOS Y REDONDEADOS --- */
+    .accent-btn{
+      background: var(--accent); /* RELLENO DORADO */
+      color: #000; 
+      border: none;
+      font-weight: 800;
+      padding: 12px 35px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      border-radius: 50px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .accent-btn:hover{
+      background: var(--accent-bright);
+      color: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    
+    /* Botón Secundario (Oscuro pero relleno) */
+    .btn-dark-gold {
+        background: #222; /* RELLENO OSCURO */
+        color: var(--accent);
+        border: 1px solid var(--accent); 
+        border-radius: 50px; 
+        padding: 12px 30px; 
+        font-family: 'Cinzel', serif; font-weight: 700; font-size: 0.95rem;
+        transition: all 0.3s;
+    }
+    .btn-dark-gold:hover { 
+        background: #333; 
+        color: var(--accent-bright); 
+        border-color: var(--accent-bright);
+    }
+
+    /* SECCIONES (Menos padding para que no quede vacía) */
+    section{padding: 5rem 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1);}
+    
+    /* CARRUSEL */
+    .carousel-item img {
+        border-radius: 20px; 
+        opacity: 0.9;
+        height: 450px;
+        object-fit: cover;
+    }
+    .carousel-caption {
+        background: rgba(0,0,0,0.85); /* Fondo oscuro sólido para leer bien */
+        border-radius: 0 0 20px 20px; 
+        bottom: 0; width: 100%; left:0; padding: 25px; 
+        backdrop-filter: blur(4px);
+        border-top: 1px solid var(--accent);
+    }
+    /* Texto justificado en el carrusel */
+    .carousel-caption p {
+        text-align: justify;
+        font-size: 0.95rem;
+        margin-bottom: 0;
+        color: #ddd;
+    }
+
+    /* CONTENEDOR JUEGO */
+    .canvas-wrap{
+      width: fit-content; max-width: 100%; margin: 0 auto; padding: 10px;
+      background: rgba(10, 10, 10, 0.9);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      box-shadow: 0 0 60px var(--accent-glow);
+      overflow-x: auto; 
+    }
+    #sketch-container { display: flex; justify-content: center; }
+
+    /* NOTA DE CRÉDITOS */
+    .collab-note {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        font-size: 0.85rem;
+        color: #888;
+        font-family: 'Lato', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="#"><i class="bi bi-pyramid me-2"></i> ANUBIS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color: var(--accent);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyecto">Proceso</a></li>
+        <li class="nav-item"><a class="nav-link" href="#equipo">Créditos</a></li>
+        <li class="nav-item"><a class="nav-link active" style="color: var(--accent-bright) !important;" href="#juego">Jugar</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="inicio" class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 text-lg-start text-center mb-5 mb-lg-0">
+          <h1 class="display-3 text-uppercase mb-4" style="color: var(--accent-bright); text-shadow: 0 0 25px var(--accent-glow);">El Juicio <br>de las Almas</h1>
+          <p class="lead mb-5" style="color: #ddd; font-size: 1.3rem;">¿Podrá tu corazón ser más ligero que la pluma de Maat?</p>
+          
+          <div class="d-flex gap-3 justify-content-lg-start justify-content-center">
+            <a class="btn accent-btn" href="#juego">COMENZAR</a>
+            <a class="btn btn-dark-gold" href="#proyecto">VER PROCESO</a>
+          </div>
+      </div>
+      <div class="col-lg-6 text-center">
+          <img src="img/anubis_main.png" alt="Anubis" class="img-fluid hero-img">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="proyecto">
+  <div class="container">
+    <div class="text-center mb-5">
+        <h2 class="display-6 mb-3" style="color: var(--accent);">El Proceso de Creación</h2>
+    </div>
+    <div class="row gy-5 align-items-center">
+      
+      <div class="col-lg-5">
+        <div class="glass-box">
+            <h3 class="mb-4" style="color: var(--accent-bright);">La Idea</h3>
+            <p style="text-align: justify;">Tomamos como punto de partida el <em>libro de los muertos</em> y la escena del Juicio de Osiris. Nos pareció un desafío interesante intentar digitalizar ese ritual sagrado donde el destino del alma pende de un hilo (o de una pluma).</p>
+            <p style="text-align: justify;">El reto fué transformar un mito lineal en un sistema de código. Tuvimos que diagramar las reglas del juicio, diseñar múltiples caminos y programar las consecuencias para que el jugador sienta que sus acciones realmente importan.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div id="carouselProceso" class="carousel slide glass-box p-2" data-bs-ride="true">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#carouselProceso" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#carouselProceso" data-bs-slide-to="1"></button>
+              <button type="button" data-bs-target="#carouselProceso" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+              
+              <div class="carousel-item active">
+                <img src="img/proceso1.jpg" class="d-block w-100" alt="Bocetos">
+                <div class="carousel-caption">
+                  <h5 style="color: var(--accent-bright);">FASE 1: Diagramación</h5>
+                  <p>Utilizamos herramientas como Figma para diagramar el flujo narrativo completo. Esta etapa fue útil para visualizar todas las bifurcaciones posibles de la historia y definir qué condiciones llevarían a los distintos finales (bueno o malo) antes de escribir código.</p>
+                </div>
+              </div>
+              
+              <div class="carousel-item">
+                <img src="img/proceso2.jpg" class="d-block w-100" alt="Código">
+                <div class="carousel-caption">
+                  <h5 style="color: var(--accent-bright);">FASE 2: Programación</h5>
+                  <p>Pasamos el diagrama con múltiples finales a código en p5.js.</p>
+                </div>
+              </div>
+              
+              <div class="carousel-item">
+                <img src="img/proceso3.jpg" class="d-block w-100" alt="Arte Final">
+                <div class="carousel-caption">
+                  <h5 style="color: var(--accent-bright);">FASE 3: Estética e integración</h5>
+                  <p>Para la etapa visual, generamos las imágenes mediante Inteligencia Artificial, redactando prompts detallados para conseguir una atmósfera egipcia coherente y dorada. Finalmente, se integran todos los assets en esta interfaz web responsiva.</p>
+                </div>
+              </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselProceso" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselProceso" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="container">
+    <div class="text-center mb-5">
+        <h2 class="display-6" style="color: var(--accent);">Créditos</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="glass-box text-center">
+          
+          <h4 class="mb-2" style="color: var(--text); font-size: 2.2rem; font-weight: 400;">Grecia Weber</h4>
+          
+          <p style="color: var(--accent); letter-spacing: 2px; font-weight: 700;">LEGAJO: 119170/0</p>
+          
+          <div class="collab-note">
+            Nota: Las etapas de programación inicial del juego fueron realizadas en equipo con Alan Giammarco. Para esta etapa final de integración y diseño web, decidimos realizar entregas individuales para experimentar con distintos enfoques de diseño.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="juego" style="position: relative;">
+  <div class="container text-center" style="position: relative; z-index: 2;">
+    <div class="mb-4">
+        <h2 class="display-5 mb-2" style="color: var(--accent-bright); text-shadow: 0 0 20px var(--accent-glow);">El Ritual Comienza</h2>
+    </div>
+    
+    <div class="canvas-wrap">
+       <div id="sketch-container"></div>
+    </div>
+
+    <p class="mt-4 mb-3" style="color: #aaa; font-style: italic;">¡Llegaste al final de esta aventura!</p>
+    <button onclick="location.reload()" class="btn accent-btn btn-sm">⟳ REINICIAR</button>
+  </div>
+</section>
+
+<footer class="text-center py-4" style="background: #000; color: #666; font-size: 0.8rem; border-top: 1px solid var(--accent-glow);">
+  <p class="mb-0">Programación para medios interactivos orientada a las tecnologías web — Entrega individual</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="libraries/p5.min.js"></script>
+<script src="libraries/p5.sound.min.js"></script>
+<script src="tpfinalparte2.js"></script>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 50, "density": { "enable": true, "value_area": 800 } },
+      "color": { "value": "#ffd700" },
+      "shape": { "type": "circle" },
+      "opacity": { "value": 0.5, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+      "size": { "value": 3, "random": true, "anim": { "enable": false } },
+      "line_linked": { "enable": false },
+      "move": { "enable": true, "speed": 0.8, "direction": "top", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+    },
+    "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": false }, "onclick": { "enable": false }, "resize": true } },
+    "retina_detect": true
+  });
+</script>
+</body>
+</html>
